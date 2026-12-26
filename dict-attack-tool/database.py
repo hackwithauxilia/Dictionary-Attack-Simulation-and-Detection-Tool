@@ -10,7 +10,7 @@ def get_connection():
 def init_db():
     conn = get_connection()
     conn.executescript("""
-    CREATE TABLE IF NOT EXISTS user(
+    CREATE TABLE IF NOT EXISTS users(
         id INTEGER PRIMARY KEY,
         username TEXT UNIQUE NOT NULL,
         password_hash TEXT NOT NULL,
