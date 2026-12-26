@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "sqlproj: Build Dictionay Attack Simulation & Detection Tool",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"c:/Users/maria/OneDrive/Documents/GitHub/Dictionary Attack Simulation and Detection Tool/Dictionay Attack Simulation & Detection Tool/Dictionay Attack Simulation & Detection Tool.sqlproj"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "Builds the Dictionay Attack Simulation & Detection Tool SQL project"
+		}
+	]
+}
