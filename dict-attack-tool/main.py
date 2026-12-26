@@ -7,7 +7,7 @@ from database import get_connection, init_db
 app = FastAPI(title="Dictionary Attack Simulation & Detection App")
 init_db()
 
-DUMMY_HASH = bcrypt.hashpw(b"dummy-passsword", bcrypt.gensalt())
+DUMMY_HASH = bcrypt.hashpw(b"dummy-password", bcrypt.gensalt())
 
 class Credentials(BaseModel):
     username: str = Field(min_length=3, max_length=30)
