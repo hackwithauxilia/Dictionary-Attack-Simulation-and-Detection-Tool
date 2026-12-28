@@ -12,13 +12,13 @@ python database.py
 uvicorn main:app --reload
 
 ## Demo
-1. Register a user via /docs
+1. Register a user via http://localhost:8000/docs
 2. Run: python attacker_wordlist.py
 3. Check GET /reports/summary and GET /reports/alerts
 4. Observe account lockout (423) even with correct password
 5. Wait for lockout to expire, confirm login succeeds again
 
-## Design notes
+## Major points
 - Passwords hashed with bcrypt, never stored in plaintext
 - Dummy-hash comparison on login prevents username enumeration via timing
 - Detection rules: 5+ fails/2min on one account = brute force;
