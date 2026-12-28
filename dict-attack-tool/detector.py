@@ -18,4 +18,25 @@ def detect_brute_force(conn):
     for row in rows:
         if not alert_exists(conn, "brute_force", row["username"], cutoff):
             conn.execute("INSERT INTO alerts (alert_type, target, details) VALUES (?, ?, ?)", ("brute_force", row["username"], f"{row['fails']} failed logins in last {WINDOW_MINUTE} min"),)
-            print()
+            print(f"ALERT: bruteforce on '{row['username']}'")
+
+def detect_password_spray(conn):
+    cutoff = recent_cutoff()
+    rows = conn.execute("""SELECT ip, COUNT(DISTINCT username) as targets FROM login_attempts WHERE success=0 AND created_at=? GROUP BY ip HAVING targets>=?""", (cutoff, SPRAY_FAILS)).fetchall()
+    for row in rows:
+        if not alert_exists(conn, "password_spray", row["ip"], cutoff):
+            conn.execute("INSERT INTO alerts (alert_type, target, details) VALUES (?, ?, ?)", ("password_spray", row['ip'], f"{row['targets']} distinct usernames targeted in last {WINDOW_MINUTES} min"),)
+            print(f"ALERT: password spray from '{row['ip']}'")
+
+def run_detection():
+    conn = get_connection()
+    try:
+        detect_brute_force(conn)
+        detect_password_spray(conn)
+        conn.commit()
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    run_detection()
